@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Login - HotelSystem</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+</head>
+<body class="bg-light">
+<div class="container mt-5">
+    <h2 class="mb-4">Iniciar Sesión</h2>
+    <form method="POST">
+        <div class="mb-3">
+            <label>Nombre de usuario</label>
+            <input type="text" name="username" class="form-control" required>
+        </div>
+        <div class="mb-3">
+            <label>Contraseña</label>
+            <input type="password" name="password" class="form-control" required>
+        </div>
+        <button type="submit" class="btn btn-success">Entrar</button>
+        <a href="{{ url_for('register') }}" class="btn btn-link">¿No tienes cuenta? Regístrate</a>
+    </form>
+</div>
+</body>
+</html>

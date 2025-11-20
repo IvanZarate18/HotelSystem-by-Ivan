@@ -1,0 +1,20 @@
+<thead>
+    <tr>
+        <th>ID</th>
+        <th>Habitación</th>
+        <th>Estado</th>
+        <th>Descripción</th>
+        <th>Fecha</th>
+    </tr>
+</thead>
+<tbody>
+    {% for r in reports %}
+    <tr>
+        <td>{{ r.id }}</td>
+        <td>{{ r.room }}</td>
+        <td>{{ r.status }}</td>
+        <td>{{ r.description or '—' }}</td>
+        <td>{{ r.timestamp.strftime('%Y-%m-%d %H:%M') }}</td>
+    </tr>
+    {% endfor %}
+</tbody>

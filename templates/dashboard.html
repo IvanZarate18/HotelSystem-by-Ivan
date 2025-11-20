@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard - HotelSystem</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+</head>
+<body>
+<div class="container mt-4">
+    <h2>Bienvenido, {{ user.username }} ({{ user.role.capitalize() }})</h2>
+    <p><a href="{{ url_for('logout') }}" class="btn btn-danger">Cerrar sesión</a></p>
+
+    {% if user.role == 'gerente' %}
+        <h4>Panel del Gerente</h4>
+        <ul>
+            <li>
+                <a href="{{ url_for('view_reports') }}">
+                    Ver reportes de habitaciones
+                    {% if new_reports > 0 %}
+                        <span class="badge bg-danger">{{ new_reports }}</span>
+                    {% endif %}
+                </a>
+            </li>
+            <li><a href="{{ url_for('online_users') }}">Ver empleados en línea</a></li>
+            <li><a href="{{ url_for('statistics') }}">Ver estadísticas</a></li>
+            <li><a href="{{ url_for('assign_task') }}">Asignar tareas a camaristas</a></li>
+            <li><a href="{{ url_for('chat') }}">Chat general</a></li>
+        </ul>
+    {% else %}
+        <h4>Panel de Empleado</h4>
+        <ul>
+            <li><a href="{{ url_for('report') }}">Reportar habitación</a></li>
+            {% if user.role == 'camarista' %}
+                <li><a href="{{ url_for('my_tasks') }}">Ver mis tareas asignadas</a></li>
+            {% endif %}
+            <li><a href="{{ url_for('my_reports') }}">Ver mis reportes</a></li>
+            <li><a href="{{ url_for('chat') }}">Chat general</a></li>
+        </ul>
+    {% endif %}
+</div>
+</body>
+</html>

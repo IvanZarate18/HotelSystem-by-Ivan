@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Reportar habitación - HotelSystem</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+</head>
+<body>
+<div class="container mt-4">
+    <h3>Reportar estado de habitación</h3>
+    <form method="POST">
+        <div class="mb-3">
+            <label>Número de habitación</label>
+            <input type="text" name="room" class="form-control" required>
+        </div>
+        <div class="mb-3">
+            <label>Estado</label>
+            <select name="status" class="form-select" required>
+                <option value="limpia">Limpia</option>
+                <option value="problema">Con problema</option>
+            </select>
+        </div>
+        <div class="mb-3">
+            <label>Descripción (si hay problema)</label>
+            <textarea name="description" class="form-control"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Enviar reporte</button>
+        <a href="{{ url_for('dashboard') }}" class="btn btn-link">Volver al panel</a>
+    </form>
+</div>
+</body>
+</html>
